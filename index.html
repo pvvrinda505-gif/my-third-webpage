@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cute Tip Calculator</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      background: linear-gradient(to right, #a1c4fd, #c2e9fb);
+      padding: 40px;
+    }
+    h2 {
+      color: #333;
+    }
+    .card {
+      background: #fff;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+      display: inline-block;
+      margin-top: 20px;
+    }
+    input, button {
+      padding: 10px;
+      margin: 8px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      width: 200px;
+      font-size: 16px;
+    }
+    button {
+      background: #ff6f61;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #ff3b2e;
+      transform: scale(1.1);
+    }
+    #tipPercent {
+      width: 200px;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+    .cute {
+      color: #2a9d8f;
+    }
+  </style>
+</head>
+<body>
+  <h2>💖 Cute Tip Calculator 💖</h2>
+  <div class="card">
+    <input type="number" id="bill" placeholder="Bill Amount (₹)">
+    <br>
+    <label>Tip %: <span id="tipValue">15</span>%</label><br>
+    <input type="range" id="tipPercent" min="0" max="30" value="15" oninput="updateTipValue()">
+    <br>
+    <input type="number" id="people" placeholder="No. of People">
+    <br>
+    <button onclick="calculateTip()">Calculate</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function updateTipValue() {
+      document.getElementById("tipValue").innerText = document.getElementById("tipPercent").value;
+    }
+
+    function calculateTip() {
+      let bill = parseFloat(document.getElementById("bill").value);
+      let tipPercent = parseInt(document.getElementById("tipPercent").value);
+      let people = parseInt(document.getElementById("people").value);
+
+      if (isNaN(bill) || isNaN(people) || bill <= 0 || people <= 0) {
+        document.getElementById("result").innerHTML = "⚠️ Please enter valid values!";
+        return;
+      }
+
+      let tipAmount = (bill * tipPercent) / 100;
+      let totalBill = bill + tipAmount;
+      let tipPerPerson = (tipAmount / people).toFixed(2);
+      let totalPerPerson = (totalBill / people).toFixed(2);
+
+      document.getElementById("result").innerHTML = `
+        <p class="cute">💰 Tip per person: ₹${tipPerPerson}</p>
+        <p class="cute">🍽️ Total per person: ₹${totalPerPerson}</p>
+      `;
+    }
+  </script>
+</body>
+</html>
